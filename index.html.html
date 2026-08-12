@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mein Budget</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mein Budget">
+<meta name="theme-color" content="#1a2e2a">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+  :root {
+    --ink: #1a2e2a; --paper: #f7f5f0; --card: #ffffff; --line: #e0ddd4;
+    --green: #2f6b4f; --green-soft: #e8f0ea; --red: #b0442f; --red-soft: #f7e7e2;
+    --muted: #7a7568; --accent: #c8952f; --amber-soft: #f9f0dc; --blue-soft: #e8eef2; --blue: #3a5a78;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; padding-bottom: 40px; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; padding-top: env(safe-area-inset-top); }
+  header { padding: 28px 0 18px; border-bottom: 2px solid var(--ink); margin-bottom: 20px; }
+  header h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+  header p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+
+  .monthnav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+  .monthnav button { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; width: 38px; height: 38px; font-size: 1.2rem; cursor: pointer; color: var(--ink); font-weight: 700; }
+  .monthnav button:active { transform: translateY(1px); }
+  .monthnav .mlabel { font-weight: 700; font-size: 1rem; }
+
+  .summary { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 13px 11px; }
+  .stat .label { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+  .stat .val { font-size: 1.15rem; font-weight: 700; margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .stat.income .val { color: var(--green); }
+  .stat.expense .val { color: var(--red); }
+  .stat.balance .val.neg { color: var(--red); }
+  .stat.balance .val.pos { color: var(--green); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+  .card h2 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.01em; }
+  .card .sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
+
+  .toggle { display: flex; gap: 8px; margin-bottom: 12px; }
+  .toggle button { flex: 1; padding: 9px; border: 1px solid var(--line); background: var(--paper); border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; color: var(--muted); transition: all 0.15s; }
+  .toggle button.active-in { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .toggle button.active-out { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+
+  .row { display: flex; gap: 8px; margin-bottom: 10px; }
+  input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.95rem; font-family: inherit; background: var(--paper); color: var(--ink); }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .row .desc { flex: 2; }
+  .row .amt { flex: 1; }
+  .add-btn { width: 100%; padding: 11px; border: none; border-radius: 8px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 0.88rem; cursor: pointer; margin-top: 2px; }
+  .add-btn:active { transform: translateY(1px); }
+  .add-btn.ghost { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+
+  .startbal { display: flex; gap: 10px; align-items: center; background: var(--blue-soft); border-radius: 8px; padding: 12px; margin-bottom: 4px; }
+  .startbal label { font-size: 0.85rem; color: var(--blue); font-weight: 600; white-space: nowrap; }
+  .startbal input { flex: 1; background: var(--card); }
+
+  details.fixed summary { cursor: pointer; font-weight: 700; font-size: 1rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details.fixed summary::-webkit-details-marker { display: none; }
+  details.fixed summary .chev { color: var(--muted); font-size: 0.8rem; transition: transform 0.2s; }
+  details.fixed[open] summary .chev { transform: rotate(90deg); }
+
+  .list { list-style: none; margin-top: 4px; }
+  .item { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .item:last-child { border-bottom: none; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot.in { background: var(--green); }
+  .dot.out { background: var(--red); }
+  .badge { font-size: 0.62rem; background: var(--blue-soft); color: var(--blue); padding: 2px 6px; border-radius: 4px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+  .item .txt { flex: 1; font-size: 0.9rem; }
+  .item .num { font-weight: 700; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+  .item .num.in { color: var(--green); }
+  .item .num.out { color: var(--red); }
+  .del { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; padding: 2px 6px; line-height: 1; }
+  .del:hover { color: var(--red); }
+  .empty { color: var(--muted); font-size: 0.88rem; text-align: center; padding: 16px 0; }
+
+  .goal-bar { height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; margin: 14px 0 8px; }
+  .goal-fill { height: 100%; background: var(--green); border-radius: 7px; transition: width 0.3s; }
+  .goal-meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+  .goal-input { display: flex; gap: 8px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  .goal-input label { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+  .goal-input input { flex: 1; min-width: 100px; }
+
+  .pace { margin-top: 16px; padding: 14px; border-radius: 8px; font-size: 0.88rem; border-left: 3px solid var(--accent); background: var(--amber-soft); }
+  .pace strong { font-weight: 700; }
+  .pace.on { background: var(--green-soft); border-left-color: var(--green); }
+  .pace.off { background: var(--red-soft); border-left-color: var(--red); }
+
+  .saved-note { font-size: 0.78rem; color: var(--green); margin-top: 10px; text-align: center; opacity: 0; transition: opacity 0.3s; }
+  .saved-note.show { opacity: 1; }
+  .reset { display: block; margin: 4px auto 0; background: none; border: none; color: var(--muted); font-size: 0.8rem; cursor: pointer; text-decoration: underline; }
+  .divider { height: 1px; background: var(--line); margin: 14px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Mein Budget</h1>
+    <p>Fixkosten laufen automatisch. Gespeichert auf diesem Gerät.</p>
+  </header>
+
+  <div class="monthnav">
+    <button onclick="changeMonth(-1)" aria-label="Vorheriger Monat">‹</button>
+    <span class="mlabel" id="mlabel"></span>
+    <button onclick="changeMonth(1)" aria-label="Nächster Monat">›</button>
+  </div>
+
+  <div class="summary">
+    <div class="stat income"><div class="label">Einnahmen</div><div class="val" id="sumIn">0.–</div></div>
+    <div class="stat expense"><div class="label">Ausgaben</div><div class="val" id="sumOut">0.–</div></div>
+    <div class="stat balance"><div class="label">Gespart</div><div class="val pos" id="sumBal">0.–</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Startguthaben</h2>
+    <div class="sub">Was bereits auf deinem Konto liegt. Zählt zum Sparziel dazu.</div>
+    <div class="startbal">
+      <label>Aktuell auf Konto CHF:</label>
+      <input type="number" id="startBal" inputmode="decimal" placeholder="z.B. 2000" oninput="saveStart()" />
+    </div>
+  </div>
+
+  <div class="card">
+    <details class="fixed" id="fixedBox">
+      <summary>Fixkosten (jeden Monat) <span class="chev">▶</span></summary>
+      <div class="sub" style="margin-top:8px">Einmal eintragen — läuft in jedem Monat automatisch mit.</div>
+      <div class="toggle">
+        <button id="fBtnIn" class="active-in" onclick="setFType('in')">+ Fixe Einnahme</button>
+        <button id="fBtnOut" onclick="setFType('out')">– Fixe Ausgabe</button>
+      </div>
+      <div class="row">
+        <input class="desc" id="fdesc" placeholder="z.B. Lohn, Miete, Krankenkasse" />
+        <input class="amt" id="famt" type="number" inputmode="decimal" placeholder="CHF" />
+      </div>
+      <button class="add-btn ghost" onclick="addFixed()">Zu Fixkosten hinzufügen</button>
+      <ul class="list" id="fixedList"></ul>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>Dieser Monat</h2>
+    <div class="sub">Einmalige Einnahmen und Ausgaben nur für den angezeigten Monat.</div>
+    <div class="toggle">
+      <button id="btnIn" class="active-in" onclick="setType('in')">+ Einnahme</button>
+      <button id="btnOut" onclick="setType('out')">– Ausgabe</button>
+    </div>
+    <div class="row">
+      <input class="desc" id="desc" placeholder="z.B. Einkauf, Bonus, Restaurant" />
+      <input class="amt" id="amt" type="number" inputmode="decimal" placeholder="CHF" />
+    </div>
+    <button class="add-btn" onclick="addItem()">Hinzufügen</button>
+    <ul class="list" id="list"><li class="empty">Noch nichts für diesen Monat.</li></ul>
+  </div>
+
+  <div class="card">
+    <h2>Sparziel</h2>
+    <div class="sub">Startguthaben plus alles, was du bisher gespart hast.</div>
+    <div class="goal-bar"><div class="goal-fill" id="goalFill" style="width:0%"></div></div>
+    <div class="goal-meta"><span id="goalNow">0.–</span><span id="goalPct">0%</span></div>
+    <div class="goal-input">
+      <label>Ziel CHF:</label>
+      <input type="number" id="goalTarget" inputmode="decimal" oninput="saveGoal()" />
+    </div>
+    <div class="pace" id="pace"></div>
+    <div class="saved-note" id="savedNote">Gespeichert ✓</div>
+    <div class="divider"></div>
+    <button class="reset" onclick="resetAll()">Alles zurücksetzen</button>
+  </div>
+</div>
+
+<script>
+  const KEY = 'meinBudget_v3';
+  const MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+
+  let ftype = 'in';
+  let type = 'in';
+  let fixed = [];
+  let monthly = {};
+  let goalTarget = 10000;
+  let startBal = 0;
+  let viewDate = new Date();
+
+  function monthKey(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'); }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        fixed = d.fixed || [];
+        monthly = d.monthly || {};
+        goalTarget = (d.goal != null) ? d.goal : 10000;
+        startBal = d.startBal || 0;
+      } else {
+        fixed = [{ id: Date.now(), desc: 'Lohn', amt: 5261.70, type: 'in' }];
+        monthly = {};
+      }
+    } catch(e) { fixed = []; monthly = {}; }
+    document.getElementById('goalTarget').value = goalTarget;
+    if (startBal) document.getElementById('startBal').value = startBal;
+  }
+
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify({ fixed, monthly, goal: goalTarget, startBal })); flashSaved(); } catch(e) {}
+  }
+
+  let savedTimer;
+  function flashSaved() {
+    const n = document.getElementById('savedNote');
+    n.classList.add('show'); clearTimeout(savedTimer);
+    savedTimer = setTimeout(() => n.classList.remove('show'), 1200);
+  }
+
+  function setFType(t) {
+    ftype = t;
+    document.getElementById('fBtnIn').className = t==='in' ? 'active-in' : '';
+    document.getElementById('fBtnOut').className = t==='out' ? 'active-out' : '';
+  }
+  function setType(t) {
+    type = t;
+    document.getElementById('btnIn').className = t==='in' ? 'active-in' : '';
+    document.getElementById('btnOut').className = t==='out' ? 'active-out' : '';
+  }
+
+  function fmt(n) { return n.toLocaleString('de-CH', {minimumFractionDigits: 0, maximumFractionDigits: 2}) + '.–'; }
+
+  function saveStart() { startBal = parseFloat(document.getElementById('startBal').value) || 0; persist(); render(); }
+
+  function addFixed() {
+    const desc = document.getElementById('fdesc').value.trim();
+    const amt = parseFloat(document.getElementById('famt').value);
+    if (!desc || isNaN(amt) || amt <= 0) return;
+    fixed.push({ id: Date.now(), desc, amt, type: ftype });
+    document.getElementById('fdesc').value = '';
+    document.getElementById('famt').value = '';
+    document.getElementById('fdesc').focus();
+    persist(); render();
+  }
+  function delFixed(id) { fixed = fixed.filter(i => i.id !== id); persist(); render(); }
+
+  function addItem() {
+    const desc = document.getElementById('desc').value.trim();
+    const amt = parseFloat(document.getElementById('amt').value);
+    if (!desc || isNaN(amt) || amt <= 0) return;
+    const k = monthKey(viewDate);
+    if (!monthly[k]) monthly[k] = [];
+    monthly[k].unshift({ id: Date.now(), desc, amt, type });
+    document.getElementById('desc').value = '';
+    document.getElementById('amt').value = '';
+    document.getElementById('desc').focus();
+    persist(); render();
+  }
+  function delItem(id) {
+    const k = monthKey(viewDate);
+    if (monthly[k]) monthly[k] = monthly[k].filter(i => i.id !== id);
+    persist(); render();
+  }
+
+  function changeMonth(delta) {
+    viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth()+delta, 1);
+    render();
+  }
+
+  function saveGoal() { goalTarget = parseFloat(document.getElementById('goalTarget').value) || 0; persist(); render(); }
+
+  function resetAll() {
+    if (!confirm('Wirklich ALLES zurücksetzen — Startguthaben, Fixkosten, alle Monate, Ziel? Kann nicht rückgängig gemacht werden.')) return;
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    location.reload();
+  }
+
+  function accumulatedSavings() {
+    const now = new Date();
+    const nowKey = now.getFullYear()*12 + now.getMonth();
+    let startKey = nowKey;
+    Object.keys(monthly).forEach(k => {
+      const [y,m] = k.split('-').map(Number);
+      const kk = y*12 + (m-1);
+      if (kk < startKey) startKey = kk;
+    });
+    const fixedNet = fixed.reduce((s,i)=> s + (i.type==='in'? i.amt : -i.amt), 0);
+    let total = 0;
+    for (let kk = startKey; kk <= nowKey; kk++) {
+      total += fixedNet;
+      const y = Math.floor(kk/12), m = (kk%12)+1;
+      const key = y + '-' + String(m).padStart(2,'0');
+      if (monthly[key]) total += monthly[key].reduce((s,i)=> s + (i.type==='in'? i.amt : -i.amt), 0);
+    }
+    return total;
+  }
+
+  function monthsLeftInYear() {
+    const now = new Date();
+    const monthsFull = 11 - now.getMonth();
+    const daysInMonth = new Date(now.getFullYear(), now.getMonth()+1, 0).getDate();
+    const fracThisMonth = (daysInMonth - now.getDate() + 1) / daysInMonth;
+    return Math.max(0.1, monthsFull + fracThisMonth);
+  }
+
+  function render() {
+    document.getElementById('mlabel').textContent = MONTHS[viewDate.getMonth()] + ' ' + viewDate.getFullYear();
+
+    const fl = document.getElementById('fixedList');
+    if (fixed.length === 0) {
+      fl.innerHTML = '<li class="empty">Noch keine Fixkosten.</li>';
+    } else {
+      fl.innerHTML = fixed.map(i => `
+        <li class="item">
+          <span class="dot ${i.type}"></span>
+          <span class="txt">${escapeHtml(i.desc)} <span class="badge">fix</span></span>
+          <span class="num ${i.type}">${i.type==='out'?'–':'+'}${fmt(i.amt)}</span>
+          <button class="del" onclick="delFixed(${i.id})" aria-label="Löschen">×</button>
+        </li>`).join('');
+    }
+
+    const k = monthKey(viewDate);
+    const monthEntries = monthly[k] || [];
+
+    const fixedIn = fixed.filter(i=>i.type==='in').reduce((s,i)=>s+i.amt,0);
+    const fixedOut = fixed.filter(i=>i.type==='out').reduce((s,i)=>s+i.amt,0);
+    const monIn = monthEntries.filter(i=>i.type==='in').reduce((s,i)=>s+i.amt,0);
+    const monOut = monthEntries.filter(i=>i.type==='out').reduce((s,i)=>s+i.amt,0);
+    const inSum = fixedIn + monIn;
+    const outSum = fixedOut + monOut;
+    const bal = inSum - outSum;
+
+    document.getElementById('sumIn').textContent = fmt(inSum);
+    document.getElementById('sumOut').textContent = fmt(outSum);
+    const balEl = document.getElementById('sumBal');
+    balEl.textContent = fmt(bal);
+    balEl.className = 'val ' + (bal < 0 ? 'neg' : 'pos');
+
+    const list = document.getElementById('list');
+    if (monthEntries.length === 0) {
+      list.innerHTML = '<li class="empty">Noch nichts für diesen Monat.</li>';
+    } else {
+      list.innerHTML = monthEntries.map(i => `
+        <li class="item">
+          <span class="dot ${i.type}"></span>
+          <span class="txt">${escapeHtml(i.desc)}</span>
+          <span class="num ${i.type}">${i.type==='out'?'–':'+'}${fmt(i.amt)}</span>
+          <button class="del" onclick="delItem(${i.id})" aria-label="Löschen">×</button>
+        </li>`).join('');
+    }
+
+    const saved = startBal + accumulatedSavings();
+    const pct = goalTarget > 0 ? Math.min(100, Math.max(0, (saved/goalTarget)*100)) : 0;
+    document.getElementById('goalFill').style.width = pct + '%';
+    document.getElementById('goalNow').textContent = fmt(Math.max(0,saved)) + ' von ' + fmt(goalTarget);
+    document.getElementById('goalPct').textContent = Math.round(pct) + '%';
+
+    const paceEl = document.getElementById('pace');
+    const remaining = Math.max(0, goalTarget - Math.max(0, saved));
+    const monthsLeft = monthsLeftInYear();
+    const perMonth = remaining / monthsLeft;
+    const monthlyNet = bal;
+    const perMonthPctLohn = fixedIn > 0 ? (perMonth / fixedIn) * 100 : 0;
+
+    if (goalTarget <= 0) {
+      paceEl.className = 'pace'; paceEl.textContent = 'Setz ein Ziel oben ein.';
+    } else if (remaining <= 0) {
+      paceEl.className = 'pace on';
+      paceEl.innerHTML = '<strong>Ziel erreicht.</strong> Alles Weitere ist Puffer obendrauf.';
+    } else {
+      let cls = 'pace';
+      if (perMonthPctLohn > 35) cls = 'pace off';
+      else if (perMonthPctLohn > 0 && perMonthPctLohn < 20) cls = 'pace on';
+      paceEl.className = cls;
+      let msg = 'Noch <strong>' + fmt(remaining) + '</strong> bis Ende Jahr (' + monthsLeft.toFixed(1) + ' Monate).<br>' +
+                'Nötig: <strong>' + fmt(perMonth) + ' pro Monat</strong>';
+      if (fixedIn > 0) msg += ' = ' + perMonthPctLohn.toFixed(0) + '% vom Lohn';
+      msg += '.<br>Dein Netto diesen Monat: <strong>' + fmt(monthlyNet) + '</strong>' +
+             (monthlyNet >= perMonth ? ' — auf Kurs.' : ' — reicht noch nicht.');
+      if (perMonthPctLohn > 35) msg += '<br>Sehr hart. Zeitraum strecken oder Ziel senken.';
+      paceEl.innerHTML = msg;
+    }
+  }
+
+  function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  load(); render();
+</script>
+</body>
+</html>
